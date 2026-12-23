@@ -1,0 +1,24 @@
+name: Swift
+
+# Compiles BlockPuzzleCore and runs its unit tests on a macOS runner,
+# so neither side needs a local Mac for the first compile check.
+# Assumption: this folder (block-puzzle-ios) is the repository root.
+# If it lands in a subfolder instead, add a working-directory to the
+# run steps below.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
